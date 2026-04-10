@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: organizationservice-deployment
+  labels:
+    app: organizationservice
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: organizationservice
+  template:
+    metadata:
+      labels:
+        app: organizationservice
+    spec:
+      containers:
+      - image: docker.io/zheltyshevas/organizationservice:latest
+        name: organizationservice
+        env:
+          - name: PROFILE
+            value: "dev"
+          - name: CONFIGSERVER_URI
+            value: "http://configserver:8888"
+          - name: CONFIGSERVER_PORT
+            value: "8888"
+          - name: DATABASESERVER_PORT
+            value: "5432"
+        ports:
+        - containerPort: 8081
+          hostPort: 8081
