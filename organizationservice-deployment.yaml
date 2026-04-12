@@ -15,7 +15,7 @@ spec:
         app: organizationservice
     spec:
       containers:
-      - image: docker.io/zheltyshevas/organizationservice:latest
+      - image: docker.io/zheltyshevas/organizationservice:0.0.1
         name: organizationservice
         env:
           - name: PROFILE

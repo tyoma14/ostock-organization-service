@@ -6,10 +6,10 @@ node {
         sh "mvn -Dmaven.test.failure.ignore clean package"
     }
     stage('Build image') {
-        sh "docker build -t zheltyshevas/organizationservice:latest ."
+        sh "docker build -t zheltyshevas/organizationservice:0.0.1 ."
     }
     stage('Push image') {
-        sh "docker push zheltyshevas/organizationservice:latest"
+        sh "docker push zheltyshevas/organizationservice:0.0.1"
     }
     stage('Kubernetes deploy') {
         withKubeConfig([credentialsId: 'minikube-jenkins-robot', serverUrl: 'https://minikube:8443']) {
