@@ -1,0 +1,25 @@
+databaseChangeLog:
+  - changeSet:
+      id: organization-service-1
+      author: artem.zheltyshev.98@gmail.com
+      changes:
+        - createTable:
+            tableName: organizations
+            columns:
+              - column:
+                  name: organization_id
+                  type: text
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: name
+                  type: text
+              - column:
+                  name: contact_name
+                  type: text
+              - column:
+                  name: contact_email
+                  type: text
+              - column:
+                  name: contact_phone
+                  type: text
